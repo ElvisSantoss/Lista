@@ -1,0 +1,139 @@
+body {
+    background-color: #6ba7e7;
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid #3102ff;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.btn-group .btn {
+    margin-right: 5px;
+}
+
+.btn-group .btn:last-child {
+    margin-right: 0;
+}
+
+.form-control:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.text-decoration-line-through {
+    text-decoration: line-through;
+}
+
+/* ================================
+   PALETA DE COLORES
+================================ */
+:root {
+    --color-principal: #4C6EF5;        /* Azul moderno */
+    --color-secundario: #748FFC;      /* Azul claro */
+    --color-fondo: #F4F6FA;           /* Gris claro suave */
+    --color-texto: #1F1F1F;           /* Texto principal */
+    --color-borde: #E1E5EE;           /* Borde sutil */
+    --color-exito: #51CF66;
+    --color-peligro: #FF6B6B;
+}
+
+/* ================================
+   ESTILOS GENERALES
+================================ */
+body {
+    background-color: var(--color-fondo);
+    font-family: "Segoe UI", Roboto, sans-serif;
+    color: var(--color-texto);
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    color: var(--color-principal);
+}
+
+/* Card / Contenedor general */
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* BOTONES */
+
+/* Botón principal */
+.btn-primary {
+    background-color: var(--color-principal) !important;
+    border-color: var(--color-principal) !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secundario) !important;
+    border-color: var(--color-secundario) !important;
+}
+
+/* Botón de eliminar */
+.btn-danger {
+    background-color: var(--color-peligro) !important;
+    border-color: var(--color-peligro) !important;
+}
+
+/* TABLAS / LISTAS */
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+}
+
+.table thead {
+    background: var(--color-principal);
+    color: white;
+}
+
+.table tbody tr:hover {
+    background-color: #EDF1FF;
+    transition: 0.2s;
+}
+
+/* FORMULARIOS */
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--color-borde);
+}
+
+input, textarea, select {
+    border-radius: 8px !important;
+}
+
+label {
+    font-weight: 600;
+}
+
+/* ALERTAS */
+.alert {
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+/* HEADER */
+header h1 {
+    letter-spacing: -0.5px;
+    color: var(--color-principal);
+}
+
+/* EFECTOS */
+a {
+    text-decoration: none !important;
+    transition: 0.2s;
+}
+
+a:hover {
+    opacity: 0.7;
+}

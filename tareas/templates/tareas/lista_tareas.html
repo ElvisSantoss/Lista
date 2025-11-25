@@ -1,0 +1,72 @@
+{% extends 'tareas/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <!-- Filtros -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="{% url 'crear_tarea' %}" class="btn btn-primary">➕ Nueva Tarea</a>
+                    </div>
+                    <div class="btn-group">
+                        <a href="?filtro=todas" class="btn btn-outline-secondary {% if filtro_actual == 'todas' %}active{% endif %}">
+                            Todas
+                        </a>
+                        <a href="?filtro=pendientes" class="btn btn-outline-warning {% if filtro_actual == 'pendientes' %}active{% endif %}">
+                            Pendientes
+                        </a>
+                        <a href="?filtro=completadas" class="btn btn-outline-success {% if filtro_actual == 'completadas' %}active{% endif %}">
+                            Completadas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de tareas -->
+        {% if tareas %}
+            {% for tarea in tareas %}
+            <div class="card mb-3 {% if tarea.completada %}border-success{% endif %}">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title {% if tarea.completada %}text-decoration-line-through text-muted{% endif %}">
+                                {{ tarea.titulo }}
+                            </h5>
+                            {% if tarea.descripcion %}
+                            <p class="card-text text-muted">{{ tarea.descripcion }}</p>
+                            {% endif %}
+                            <small class="text-muted">
+                                Creada: {{ tarea.fecha_creacion|date:"d/m/Y H:i" }}
+                            </small>
+                        </div>
+                        <div class="btn-group ms-3">
+                            <form method="POST" action="{% url 'toggle_completada' tarea.pk %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm {% if tarea.completada %}btn-warning{% else %}btn-success{% endif %}">
+                                    {% if tarea.completada %}↶{% else %}✓{% endif %}
+                                </button>
+                            </form>
+                            <a href="{% url 'editar_tarea' tarea.pk %}" class="btn btn-sm btn-outline-primary">✏️</a>
+                            <a href="{% url 'eliminar_tarea' tarea.pk %}" class="btn btn-sm btn-outline-danger">🗑️</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info text-center">
+                {% if filtro_actual == 'completadas' %}
+                    No hay tareas completadas.
+                {% elif filtro_actual == 'pendientes' %}
+                    ¡No hay tareas pendientes! 🎉
+                {% else %}
+                    No hay tareas. ¡Crea tu primera tarea!
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
